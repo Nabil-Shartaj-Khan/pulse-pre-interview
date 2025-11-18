@@ -29,4 +29,86 @@ You can then fetch all smart actions.
 Use terminal and type the following (shows what it does)
 -cd smart-actions-pulse (navigate to project)
 -npm install (install dependencies)
--npm start
+-npm start (to start the project)
+
+# Smart Actions API - Endpoints
+
+This section describes the API endpoints for the Context-Triggered Smart Actions MVP.
+
+---
+
+## **POST /context-event**
+
+Simulates a context event (e.g., a meeting ending) and generates smart actions.
+
+**Request Body Example:**
+
+```json
+{
+  "type": "meeting-ended",
+  "notes": "- finalize landing page\n- check API limits\n- send timeline to marketing"
+}
+
+**Sample Response:**
+
+{
+  "message": "Smart actions generated.",
+  "actions": [
+    {
+      "id": "1701234567890-tasks",
+      "type": "tasks",
+      "content": [
+        {"title": "finalize landing page", "createdAt": "2025-11-18T00:00:00Z"},
+        {"title": "check API limits", "createdAt": "2025-11-18T00:00:00Z"},
+        {"title": "send timeline to marketing", "createdAt": "2025-11-18T00:00:00Z"}
+      ],
+      "status": "suggested"
+    },
+    {
+      "id": "1701234567890-email",
+      "type": "email-draft",
+      "content": {
+        "subject": "Follow-up from our meeting",
+        "body": "Here’s a quick recap based on our discussion:\n\n- finalize landing page\n- check API limits\n- send timeline to marketing\n\nLet me know if I missed anything."
+      },
+      "status": "suggested"
+    }
+  ]
+}
+
+**GET /smart-actions
+**
+Returns all currently stored smart actions.
+
+Response Example:
+[
+  {
+    "id": "1701234567890-tasks",
+    "type": "tasks",
+    "content": [
+      {"title": "finalize landing page", "createdAt": "2025-11-18T00:00:00Z"},
+      {"title": "check API limits", "createdAt": "2025-11-18T00:00:00Z"},
+      {"title": "send timeline to marketing", "createdAt": "2025-11-18T00:00:00Z"}
+    ],
+    "status": "suggested"
+  },
+  {
+    "id": "1701234567890-email",
+    "type": "email-draft",
+    "content": {
+      "subject": "Follow-up from our meeting",
+      "body": "Here’s a quick recap based on our discussion:\n\n- finalize landing page\n- check API limits\n- send timeline to marketing\n\nLet me know if I missed anything."
+    },
+    "status": "suggested"
+  }
+]
+
+**DELETE /smart-actions**
+
+Clears all stored smart actions (useful for testing).
+
+Response Example:
+
+{
+  "message": "Cleared."
+}
